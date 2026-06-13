@@ -1,0 +1,653 @@
+Type: Frontend-only interactive demo (no backend required)
+
+Target: Mobile-first, fully responsive, 60fps
+
+1. OVERVIEW & GOAL
+Build a stunning, production-grade interactive demo of the Ops Studio platform — an AI-assisted operational conversion and deployment architecture system built for hotel operations management (HotelHub / OperationsHub).
+This is a frontend-only demo with hardcoded sample data. Every screen must be navigable, every interaction must feel real, and the visual design must read as an enterprise SaaS product — not a prototype. The goal is to make the client say "this person already understands my system."
+Demo must include:
+
+Loading Screen
+Landing Page (live marketing page)
+Ops Studio Dashboard (main hub)
+Operational Conversion Wizard (core feature)
+Deployment Preparation View
+Governance & Audit View
+Footer / Contact Section
+
+
+2. DESIGN SYSTEM
+2.1 Color Palette
+Light Mode (default):
+
+Background primary: #F7F6F3 (warm neutral white)
+Background secondary: #EFECEA (slightly deeper warm cream)
+Background card: #FFFFFF
+Text primary: #1C1B18 (near-black, warm)
+Text secondary: #5C5A54 (warm mid-grey)
+Text tertiary: #9C9A94 (light warm grey)
+Accent primary: #1C1B18 (black — CTA buttons)
+Accent blue: #2A4F7C (deep slate blue — governance indicators, links)
+Accent teal: #2A6B5C (muted forest teal — success, approved states)
+Accent amber: #B07D2A (warm amber — warnings, yellow flags)
+Accent terracotta: #A04030 (muted terracotta — errors, red flags)
+Accent purple: #5A3F7A (deep muted purple — AI-assisted indicators)
+Border: #E2DFD8
+Divider: #EDEBE5
+
+Dark Mode:
+
+Background primary: #13120F
+Background secondary: #1A1916
+Background card: #222018
+Text primary: #F0EDE6
+Text secondary: #8A8780
+Text tertiary: #56544E
+Accent blue: #4A70A0
+Accent teal: #3A8A70
+Accent amber: #C09040
+Accent terracotta: #C05040
+Accent purple: #7A5FA0
+Border: #2E2C26
+
+Rule: No neon, no saturated gradients, no glassmorphism. Think Notion meets Linear meets a premium enterprise dashboard. Calm, authoritative, precise.
+2.2 Typography
+
+Heading: DM Serif Display (Google Fonts) — editorial serif for hero headings only
+UI font: Inter (Google Fonts) — all UI labels, body, nav, tables
+Mono: JetBrains Mono — code references, IDs, timestamps, schema fields
+Base size: 15px
+Line height: 1.65 body, 1.2 headings
+Letter spacing: -0.02em on headings above 20px, +0.06em on uppercase labels
+
+2.3 Spacing & Radius
+
+Border radius XS: 6px (tags, badges)
+Border radius SM: 10px (inputs, table rows)
+Border radius MD: 16px (cards)
+Border radius LG: 22px (modals, panels)
+Spacing base unit: 8px
+Page padding mobile: 18px
+Page padding desktop: max-width 1280px centered, 56px horizontal
+
+2.4 Shadows
+
+Card (light): 0 1px 2px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04)
+Elevated (light): 0 8px 32px rgba(0,0,0,0.08)
+Dark mode: borders only, no box-shadow
+
+2.5 Animation Rules
+
+Micro interactions: 180ms
+Page transitions: 340ms
+Entrance animations: 420ms
+Easing: cubic-bezier(0.16, 1, 0.3, 1) for entrances
+GPU only: transform and opacity — never animate height, width, top, left
+Respect prefers-reduced-motion
+Hard rule: 60fps on all animations
+
+
+3. GLOBAL COMPONENTS
+3.1 Loading Screen
+Full-screen, always dark background regardless of mode.
+
+Center: OPS STUDIO wordmark (Inter, 13px, uppercase, wide letter-spacing 0.3em, white)
+Below: HotelHub / OperationsHub (11px, text at 50% opacity)
+Thin horizontal progress bar at bottom: fills 0% → 100% over 2 seconds, accent blue
+At 60%: fade in tagline beneath logo: "Operational intelligence. Governance intact." (DM Serif, 18px, white at 70%)
+At 2s: full screen fades out with 400ms opacity transition
+Logo does subtle scale: 0.88 → 1.0 over 600ms, expo-out
+
+3.2 Dark / Light Mode Toggle
+
+Top-right of every page
+Sun/moon icon, smooth 300ms crossfade
+Persisted in localStorage
+Default: system preference
+
+3.3 Top Navigation Bar
+Sticky, backdrop blur on scroll (light: rgba(247,246,243,0.85), dark: rgba(19,18,15,0.85)):
+
+Left: OPS STUDIO wordmark + "by HotelHub" sub-label
+Center links: Dashboard · Conversion · Deployment · Governance · Audit
+Right: Dark mode toggle + Enter Demo → button (filled, small)
+On scroll past 80px: nav compresses height from 64px to 48px, font size reduces slightly
+
+Mobile: Hamburger menu → full-screen slide-down overlay nav
+3.4 Status / State Badges
+Reusable pill badges used throughout:
+StateColorLabelDraftamber bg, dark text● DraftUnder Reviewblue bg, white text● Under ReviewApprovedteal bg, white text● ApprovedPublisheddark bg, white text● PublishedAI-Assistedpurple bg, white text✦ AI-AssistedFlaggedterracotta bg, white text⚠ FlaggedGovernance Lockdark border, no fill🔒 Locked
+All badges: 6px radius, 5px 10px padding, Inter 11px semibold, uppercase.
+3.5 Toast Notifications
+
+Slide in from bottom-center on mobile, top-right on desktop
+2.8s auto-dismiss
+Types: success (teal left border), warning (amber), error (terracotta), info (blue)
+Subtle icon left + message + dismiss X right
+
+3.6 Sidebar (Dashboard + inner pages)
+
+Desktop: 240px fixed left sidebar
+Mobile: hidden, accessible via bottom tab bar (4 tabs: Home, Convert, Deploy, Audit)
+Sidebar sections:
+
+Ops Studio (section header)
+Dashboard
+Conversion Engine
+Deployment Prep
+Propagation
+Governance (section header)
+Audit Log
+Object Model
+System (section header)
+Settings
+Help
+
+
+Active item: filled accent blue pill indicator left, text darkens
+Hover: background shifts to secondary, 150ms
+
+
+4. PAGE 1 — LANDING PAGE
+4.1 Hero Section
+Full viewport height. Dark background always on this section.
+
+Large heading (DM Serif Display, 58px desktop / 36px mobile, white):
+
+"Turn operational intent into governed execution."
+Subheading (Inter, 18px, white at 65%):
+
+"Ops Studio helps hotel operations teams convert SOPs, checklists, and standards into deployment-ready operational structures — with AI assistance and full governance control."
+Two CTA buttons:
+
+Explore the Demo → (primary, white filled, dark text)
+View Architecture Docs (ghost, white border)
+
+
+Below buttons: three trust indicators in a row (small, muted):
+
+🔒 Governance-safe · ✦ AI-assisted · ⚡ Non-autonomous
+
+
+Scroll indicator: animated double-chevron bouncing, fades after first scroll
+Background: very subtle grid pattern (1px lines, white at 4% opacity) — like graph paper
+
+Entrance animation: heading words fade + slide up sequentially (50ms stagger per word), subheading follows 200ms after, buttons 400ms after.
+4.2 What Is Ops Studio — Feature Strip
+Three cards, full width on mobile (stacked), 3-col on desktop:
+Card 1 — Operational Conversion
+
+Icon: arrows-pointing-in (conversion metaphor)
+
+Heading: "Convert anything into operational structure"
+
+Body: "SOPs, uploaded PDFs, pasted checklists, spreadsheets — Ops Studio parses, normalizes, and converts them into governed deployment-compatible structures."
+Card 2 — AI-Assisted, Human-Governed
+
+Icon: brain + shield
+
+Heading: "AI recommends. Humans decide. Always."
+
+Body: "The AI surfaces structure, identifies recurring behaviors, and recommends deployment classifications. Nothing activates without explicit human authorization."
+Card 3 — Portfolio-Wide Deployment
+
+Icon: hierarchy/tree
+
+Heading: "Deploy across portfolios, properties, departments"
+
+Body: "Propagate operational structures across your entire organization — with scoped targeting, rollback safety, and tenant isolation intact."
+Cards: white/dark, hover lifts (translateY -4px, shadow deepens, 200ms). On scroll-into-view: cards fade + slide up with 100ms stagger.
+4.3 System Architecture Flow Diagram
+Section heading: "HOW IT WORKS" (uppercase, letter-spaced, text-secondary)
+Clean horizontal flow diagram (SVG, not image):
+Operational Intent → AI Structuring → Normalization → Draft Template → Human Review → Approved → Deployment Prep → Portfolio Propagation
+Each node: rounded rectangle, label + small icon. Connecting arrows: thin lines with arrowheads.
+Animation: Nodes appear left-to-right on scroll-into-view, 80ms stagger, each fades in + scales from 0.9 → 1.0. Connecting lines draw in after each node appears.
+On mobile: vertical flow (top to bottom).
+4.4 Governance Protection Pillars
+Section heading: "BUILT ON GOVERNANCE"
+4-column grid (2×2 on mobile) of principle cards:
+
+Non-Autonomous — AI may recommend. AI may not activate, publish, assign, or deploy.
+Rollback-Safe — All deployment architecture remains reversible until explicitly approved for production.
+Tenant-Isolated — Every operational structure respects hotel_id enforcement and tenant boundaries.
+Audit-Traced — Every action, recommendation, acceptance, or rejection is logged immutably.
+
+Each card: icon top, heading, 1-sentence body. Hover: left border accent color appears (200ms).
+4.5 Milestone Roadmap Strip
+Section: "DELIVERY MILESTONES"
+Horizontal timeline (vertical on mobile):
+M1M2M3M4M5Architecture MappingDeployment LayerConversion EnginePropagation PrepQA & HardeningMay 29June 6June 19June 27July 4
+Each milestone node: circle + label + date. On scroll: nodes fill in left to right with 120ms stagger. Active milestone (M3 — current): filled accent blue. Past: filled teal. Future: outline only.
+4.6 CTA Section
+Dark background strip:
+
+Heading (DM Serif, 36px): "See the full system. Right now."
+Sub: "Interactive demo — no login required. Explore every module."
+Button: Launch Ops Studio Demo →
+
+4.7 Footer / Contact Section
+Clean 4-column footer (2-col on mobile):
+Col 1: OPS STUDIO logo + tagline "Governance-aligned operational intelligence for HotelHub."
+Col 2 — Platform:
+
+Dashboard
+Conversion Engine
+Deployment Prep
+Audit Log
+
+Col 3 — Architecture:
+
+Scope v0.1
+Addendum v1.2
+Milestone Structure
+Governance Doctrine
+
+Col 4 — Contact / Hire:
+
+Heading: "Interested in building this?"
+
+Body: "This is a freelancer demo proposal. If you'd like to discuss the build:"
+
+Email field + Send Message button (cosmetic, no backend)
+Or: LinkedIn / Upwork profile link placeholder
+
+Bottom bar: thin divider + copyright line + "Built as a proposal demo for HotelHub / OperationsHub"
+On hover over footer links: underline slides in from left (transform scaleX 0→1, 200ms).
+
+5. PAGE 2 — OPS STUDIO DASHBOARD
+5.1 Header Bar
+
+Page title: "Ops Studio" (Inter, 22px, semibold)
+Sub: "Operational Conversion & Deployment Architecture" (text-secondary, 13px)
+Right: + New Conversion button (filled, accent blue)
+
+5.2 Summary Stat Cards (top row)
+4 cards in a row (2×2 on mobile):
+StatValueColorActive Conversions7accent bluePending Review3amberApproved This Week12tealGovernance Flags1terracotta
+Each card: large number (JetBrains Mono, 36px), label below (Inter, 12px uppercase), subtle left border accent color, hover lifts.
+Entrance: stagger-animate from bottom, 80ms between each.
+5.3 Recent Conversions Table
+Section heading: "RECENT CONVERSIONS"
+Table columns: Name · Type · Source · Status · Last Updated · Actions
+Sample rows:
+NameTypeSourceStatusUpdatedGuest Injury Incident ReportIncident ReportPDF Upload● Under Review2 hours agoPTAC Unit PM ChecklistPM WorkflowSpreadsheet Import✦ AI-Assisted Draft4 hours agoBreakfast Attendant SideworkChecklistConversational● ApprovedYesterdayDeep Clean Program — SuitesRecurring ProgramSOP Paste● DraftYesterdayPool Safety InspectionInspection WorkflowPDF Upload⚠ Flagged2 days agoHousekeeping Standards SOPSOPManual● Published3 days ago
+Row interactions:
+
+Hover: row background shifts to secondary (150ms)
+Click: opens a slide-in side panel (right drawer, 420px wide) with full conversion detail
+Status badges use the global badge component
+
+5.4 Governance Alert Banner
+If a governance flag exists, show a non-dismissable amber banner at top of table:
+⚠ 1 conversion requires governance review before deployment can proceed. → Review Now
+5.5 Object Type Distribution
+Section: "OPERATIONAL OBJECT TYPES"
+Horizontal bar chart (CSS-only, no library needed):
+TypeCountBarChecklists18████████████SOPs9██████PM Workflows6████Inspection Workflows5███Recurring Programs4██Incident Reports3██
+Bars: accent blue fill, animate width from 0% to target on scroll-into-view (600ms, expo-out stagger).
+5.6 Quick Actions Panel
+Right sidebar panel on desktop (below stats), stacked below on mobile:
+
++ New Conversational Draft
+↑ Upload SOP / Document
+⊞ Import Spreadsheet
+✎ Paste Standards
+→ View Deployment Queue
+
+Each: icon + label, full-width button, ghost style. Hover: fills lightly.
+
+6. PAGE 3 — CONVERSION ENGINE (CORE FEATURE — HIGHEST PRIORITY)
+This is the most impressive screen. It must feel like a real AI-powered enterprise tool.
+6.1 Page Header
+
+Title: "Conversion Engine"
+Sub: "Transform operational intent into governed, deployment-compatible structures"
+Breadcrumb: Ops Studio › Conversion Engine
+
+6.2 Input Method Selector
+Four large method cards in a 2×2 grid (stacked on mobile). Only one active at a time.
+Card A — Conversational
+
+Icon: chat bubble
+
+Label: "Describe what you want to create"
+
+Sub: "Natural language → structured operational object"
+
+Active state: card gets accent blue border + filled background tint
+Card B — Upload Document
+
+Icon: upload arrow
+
+Label: "Upload SOP, PDF, or DOCX"
+
+Sub: "AI parses and extracts operational structure"
+
+Drag-and-drop area appears when active
+Card C — Paste Standards
+
+Icon: clipboard
+
+Label: "Paste existing standards or checklists"
+
+Sub: "Import text directly and convert"
+
+Textarea appears when active
+Card D — Import Spreadsheet
+
+Icon: table/grid
+
+Label: "Import spreadsheet or CSV"
+
+Sub: "Normalize tabular operational data"
+
+File input appears when active
+Animation: Clicking a card triggers a smooth height expansion revealing the input area (max-height transition, 350ms).
+6.3 Conversational Input Area (Method A — default active)
+Large textarea (minimum 120px height, auto-expands):
+
+Placeholder: "Describe what you want to create — e.g. 'Create a guest injury incident report with witness statements and manager sign-off'"
+Below: example chips (click to fill):
+
+Room PM checklist for PTAC units
+Breakfast attendant sidework checklist
+Guest injury incident report
+Pool safety inspection workflow
+
+
+Character counter bottom-right (JetBrains Mono, 11px)
+Generate Structure → button (filled, accent blue, full width on mobile)
+
+6.4 AI Processing State
+After clicking Generate (purely cosmetic, 2.5 second simulation):
+Full-width processing card appears:
+
+Purple left border (✦ AI-Assisted)
+Animated typing indicator (3 dots, CSS pulse)
+Sequentially appearing status lines (typewriter style, 400ms each):
+
+✓ Parsing operational intent...
+✓ Detecting structure type: Incident Report
+✓ Extracting actionable items...
+✓ Applying normalization layer...
+✓ Validating schema compatibility...
+✓ Checking governance compatibility...
+✓ Draft preview ready
+
+
+Progress bar beneath fills during this sequence
+
+6.5 Draft Preview Panel
+Appears after processing (slide down from top, 420ms):
+Preview Header:
+
+✦ AI-Assisted Draft badge (purple)
+Title: "Guest Injury Incident Report"
+Type detected: Incident Report (badge)
+Timestamp + user: Generated just now · Demo User
+Warning banner (amber): ⚠ 2 unsupported field types flagged — review before generating draft
+
+Detected Sections (editable list):
+Each section is a draggable card with:
+
+Section name (editable inline on click)
+Field count badge
+Remove button (×)
+Expand to see fields
+
+Section 1 — Incident Details
+
+Fields: Date/Time, Location, Incident Type, Description
+Section 2 — Parties Involved
+
+Fields: Guest Name, Room Number, Staff Member, Witness Name
+Section 3 — Witness Statement
+
+Fields: Witness Account (long text), Witness Signature ⚠ (flagged — unsupported)
+Section 4 — Manager Review
+
+Fields: Manager Name, Review Notes, Sign-off Date, Manager Signature ⚠ (flagged)
+Section 5 — Follow-up Actions
+
+Fields: Action Required, Assigned To, Target Date, Resolution Notes
+Flagged items shown with amber ⚠ icon + tooltip: "Signature fields are not supported in current Template Builder schema. Convert to acknowledgment checkbox?"
+Two action buttons per flagged field:
+
+Convert to Checkbox (resolves flag)
+Remove Field (removes)
+
+Bottom Actions:
+
+← Modify Input (ghost)
+✓ Confirm & Generate Draft Template (filled, accent blue)
+Small text beneath: "This will create an editable Draft Template in the existing Template Builder lifecycle. No publishing will occur."
+
+6.6 Generated Draft Confirmation
+After confirming (1 second loading):
+Success state card (teal left border):
+
+✓ Draft Template Created
+"Guest Injury Incident Report has been created as a Draft Template and is now available for review in Template Builder."
+✦ AI-Assisted Draft badge
+Three action buttons: Open in Template Builder · View Audit Entry · Back to Dashboard
+Toast notification also fires
+
+
+7. PAGE 4 — DEPLOYMENT PREPARATION VIEW
+7.1 Header
+
+Title: "Deployment Preparation"
+Sub: "Prepare approved operational structures for governed deployment"
+Status note: "Ops Studio prepares — humans authorize. No autonomous deployment."
+
+7.2 Deployment Queue Table
+Columns: Template Name · Type · Deployment Target · Targeting Scope · Status · Actions
+Sample rows:
+TemplateTypeTargetScopeStatusBreakfast Attendant SideworkChecklistAgenda ExecutionProperty-wide● ApprovedPTAC Unit PM ChecklistPM WorkflowRecurring TaskDepartment: Maintenance● Under ReviewPool Safety InspectionInspectionVerification WorkflowPortfolio-wide⚠ FlaggedDeep Clean ProgramRecurring ProgramOperational ProgramMulti-property● Draft
+7.3 Deployment Detail Side Panel
+Clicking any row opens right-side panel (420px, slides in from right):
+Top:
+
+Template name (heading)
+Type badge + AI-Assisted badge if applicable
+Status badge
+
+Deployment Target Section:
+
+Dropdown (cosmetic): Agenda Execution / Recurring Task / Operational Program / Verification Workflow / Acknowledgment Workflow
+Targeting Scope Section:
+
+Three targeting levels (radio-style selector):
+
+Portfolio-wide
+Multi-property (selector for which properties)
+Department-specific (selector)
+
+Recurrence Section:
+
+Frequency selector (cosmetic): Daily / Weekly / Monthly / One-time
+Note: "Recurrence behaviors are prepared here. Activation requires explicit authorization."
+
+Governance Checklist:
+
+Animated checklist (items check off sequentially on panel open):
+
+✓ Schema validated
+✓ Governance lifecycle compatible
+✓ Mobile execution compatible
+✓ Tenant isolation verified
+⚠ Deployment authorization pending
+
+Actions:
+
+Submit for Authorization → (filled)
+← Back to Queue (ghost)
+
+Important banner at bottom:
+
+"🔒 Deployment activation is prohibited without explicit written approval. This panel prepares deployment metadata only."
+7.4 Propagation Preview
+Section: "PROPAGATION SCOPE PREVIEW"
+Visual org tree (CSS-drawn):
+Portfolio
+├── Property A — Grand Hotel Downtown
+│   ├── Department: Housekeeping
+│   ├── Department: Maintenance
+│   └── Department: F&B
+├── Property B — Harbor Suites
+│   └── Department: Housekeeping
+└── Property C — Airport Inn
+    └── (excluded from this deployment)
+Nodes: rounded rectangles. Included: teal left border. Excluded: muted, strikethrough. Hover on node: shows tooltip "Click to include/exclude" (cosmetic toggle).
+
+8. PAGE 5 — GOVERNANCE & AUDIT VIEW
+8.1 Header
+
+Title: "Governance & Audit"
+Sub: "Immutable audit trail for all operational conversion and deployment actions"
+
+8.2 Audit Log Table
+Section: "AUDIT LOG"
+Columns: Timestamp · Actor · Action · Object · Result
+Sample entries:
+TimestampActorActionObjectResultToday 14:32Demo UserAI Draft GeneratedGuest Injury Report✓ Draft CreatedToday 14:30Demo UserConfirmation ProvidedGuest Injury Report✓ Preview ConfirmedToday 11:15J. MartinezApprovedBreakfast Checklist✓ ApprovedYesterday 16:40AI SystemFlaggedPool Inspection⚠ 2 Unsupported FieldsYesterday 14:10Demo UserPDF UploadedPool Inspection✓ Parsed2 days agoAdminPublishedHousekeeping SOP✓ Published
+Each row: hover highlights. Click → expands inline to show full detail (smooth height expand, 250ms).
+All timestamps in JetBrains Mono.
+
+AI actions marked with ✦ prefix.
+8.3 Governance Rules Panel
+Section: "ACTIVE GOVERNANCE RULES"
+Accordion list (click to expand each, smooth height animation):
+Rule 1 — Non-Autonomous Operationalization ▼
+
+AI may recommend structures, classifications, and deployment targets. AI may not activate, publish, assign, or deploy without explicit human authorization.
+
+Rule 2 — Shared Infrastructure Enforcement ▼
+
+Isolated governance, recurrence, lifecycle, permission, audit, or deployment systems may not be introduced where shared architecture layers exist.
+
+Rule 3 — Execution Boundary Enforcement ▼
+
+Ops Studio may not become a direct execution runtime surface. Task completion, escalation, and verification remain in governed execution systems.
+
+Rule 4 — Rollback Protection ▼
+
+All deployment-related architecture remains reversible and non-destructive until explicitly approved for production deployment.
+
+Rule 5 — Tenant Safety Enforcement ▼
+
+All deployment and propagation behaviors must preserve tenant-safe isolation and hotel_id governance compatibility.
+
+Each rule: dark left border accent, chevron rotates on expand.
+8.4 Milestone Status Tracker
+Section: "MILESTONE PROGRESS"
+Five milestone cards, horizontal scroll on mobile:
+#MilestoneDateStatusM1Architecture Mapping & Object Model ValidationMay 29✓ CompleteM2Shared Deployment Layer FoundationJune 6✓ CompleteM3Operational Conversion EngineJune 19🔵 In ProgressM4Propagation & Deployment PreparationJune 27○ UpcomingM5QA, Governance Audit & Production HardeningJuly 4○ Upcoming
+M1, M2: teal filled circle. M3: animated pulsing blue circle. M4, M5: empty circle, muted.
+
+Connecting line between circles, fills teal up to current milestone.
+
+9. MICRO-INTERACTIONS & DETAILS
+9.1 Page Transitions
+Between pages: opacity + translateX slide (new page slides in from right 30px, exits left 30px). Duration: 320ms, expo-out.
+9.2 Skeleton Screens
+On each page load, show skeleton for 600ms (shimmer animation — gray blocks in shape of content). Simulates real data fetching.
+9.3 Sidebar Active State
+When navigating, active sidebar item gets a filled left indicator bar (4px wide, accent blue, slides in from left, 200ms).
+9.4 Table Row Interactions
+Hover: row background 150ms transition. Click: row gets a left border (4px, accent blue) while panel is open.
+9.5 Input Focus States
+All inputs: on focus, border transitions from #E2DFD8 to accent blue, label floats up (if floating label style used), subtle glow 0 0 0 3px rgba(42,79,124,0.12).
+9.6 Button States
+All filled buttons:
+
+Default: filled
+Hover: slightly lighter (5% lighter), translateY(-1px), shadow deepens
+Active/click: scale(0.97), translateY(0), 100ms
+Loading: spinner icon replaces text, width stays fixed (no layout jump)
+
+9.7 Badge Pulse
+● Approved and ● In Progress badges have a subtle opacity pulse (0.75 → 1.0 → 0.75, 2.5s loop) on the dot only.
+9.8 Scroll-triggered Animations
+Every section entrance:
+
+Cards: translateY(24px) → 0, opacity 0 → 1
+Tables: translateY(16px) → 0, opacity 0 → 1
+Stats: scale(0.95) → 1.0, opacity 0 → 1
+Use IntersectionObserver, trigger once per element
+Stagger: 70ms between sibling elements
+
+
+10. RESPONSIVE BEHAVIOR
+Mobile (< 768px):
+
+No sidebar — bottom tab bar (4 tabs: Dashboard, Convert, Deploy, Audit)
+All tables scroll horizontally with sticky first column
+Side panels become bottom sheets (slide up from bottom, full width)
+2-col grids collapse to 1-col
+Font sizes reduce 1–2px
+
+Tablet (768–1023px):
+
+Sidebar collapses to icon-only (48px wide), expands on hover/tap
+2-col grids stay 2-col
+
+Desktop (1024px+):
+
+Full sidebar (240px)
+Max content width 1280px centered
+Side panels open right without covering main content (push layout)
+
+
+11. HARDCODED DEMO DATA
+User: Demo User (hotel operations manager)
+
+Portfolio: 3 properties (Grand Hotel Downtown, Harbor Suites, Airport Inn)
+
+Current Milestone: M3 — Operational Conversion Engine (In Progress)
+Active Conversions: 7
+
+Pending Review: 3
+
+Approved This Week: 12
+
+Governance Flags: 1 (Pool Safety Inspection — 2 unsupported field types)
+All template names, types, and status values defined in Section 5 and 7 above.
+
+12. TECH STACK (for Replit)
+
+Framework: React (Vite) — component architecture needed for this complexity
+Styling: Tailwind CSS + CSS custom properties for color system
+Fonts: Google Fonts — DM Serif Display, Inter, JetBrains Mono (async loaded)
+Icons: Lucide React
+Animations: CSS transitions + keyframes; framer-motion only if needed for complex panel animations
+Charts: Pure CSS bars (no library needed)
+Routing: React Router (client-side, hash-based for Replit compatibility)
+No backend, no API calls, all data hardcoded in /src/data/
+No localStorage dependency beyond dark mode preference
+
+
+13. QUALITY CHECKLIST
+
+ Loading splash appears, fills progress bar, exits smoothly
+ Dark/light toggle works on all pages, persists on refresh
+ Landing page hero animates on load, scroll animations trigger correctly
+ Architecture flow diagram animates on scroll
+ All nav links route to correct pages with slide transition
+ Dashboard stat cards stagger-animate in
+ Conversion table rows are hoverable and open side panel
+ Conversion engine: method cards expand correctly, all 4 input types visible
+ AI processing simulation runs (2.5s), shows status lines sequentially
+ Draft preview panel appears with flagged items highlighted
+ Flagged field resolution buttons work (cosmetic)
+ Deployment side panel slides in from right on row click
+ Propagation org tree renders correctly on mobile and desktop
+ Audit log rows expand inline on click
+ Governance rules accordion opens/closes smoothly
+ Milestone tracker shows correct states with pulse on M3
+ Skeleton screens appear on each page load
+ All badges use correct colors
+ Bottom sheet pattern works on mobile for side panels
+ No horizontal overflow on 375px viewport
+ 60fps confirmed — no layout-thrashing animations

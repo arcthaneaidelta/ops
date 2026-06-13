@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-background-secondary: hsl(var(--background-secondary));
+  --color-foreground: hsl(var(--foreground));
+  --color-foreground-secondary: hsl(var(--foreground-secondary));
+  --color-foreground-tertiary: hsl(var(--foreground-tertiary));
+  --color-border: hsl(var(--border));
+  --color-divider: hsl(var(--divider));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--foreground));
+  --color-card-border: hsl(var(--border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--background-secondary));
+  --color-secondary-foreground: hsl(var(--foreground-secondary));
+
+  --color-muted: hsl(var(--background-secondary));
+  --color-muted-foreground: hsl(var(--foreground-secondary));
+
+  --color-accent: hsl(var(--background-secondary));
+  --color-accent-foreground: hsl(var(--foreground-secondary));
+
+  --color-accent-blue: hsl(var(--accent-blue));
+  --color-accent-teal: hsl(var(--accent-teal));
+  --color-accent-amber: hsl(var(--accent-amber));
+  --color-accent-terracotta: hsl(var(--accent-terracotta));
+  --color-accent-purple: hsl(var(--accent-purple));
+
+  --color-sidebar: hsl(var(--background-secondary));
+  --color-sidebar-foreground: hsl(var(--foreground));
+  --color-sidebar-border: hsl(var(--border));
+  --color-sidebar-primary: hsl(var(--primary));
+  --color-sidebar-primary-foreground: hsl(var(--primary-foreground));
+  --color-sidebar-accent: hsl(var(--background));
+  --color-sidebar-accent-foreground: hsl(var(--foreground));
+  --color-sidebar-ring: hsl(var(--ring));
+
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'DM Serif Display', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius: 10px;
+
+  --shadow-card: 0 1px 2px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow-elevated: 0 8px 32px rgba(0,0,0,0.08);
+}
+
+:root {
+  /* LIGHT MODE */
+  --background: 45 33% 96%;
+  --background-secondary: 20 20% 93%;
+  --card: 0 0% 100%;
+  
+  --foreground: 45 8% 10%;
+  --foreground-secondary: 45 5% 35%;
+  --foreground-tertiary: 45 6% 60%;
+  
+  --primary: 45 8% 10%;
+  --primary-foreground: 0 0% 100%;
+  
+  --border: 42 16% 87%;
+  --divider: 45 20% 91%;
+  
+  --accent-blue: 213 49% 33%;
+  --accent-teal: 166 44% 29%;
+  --accent-amber: 37 62% 43%;
+  --accent-terracotta: 9 54% 41%;
+  --accent-purple: 268 32% 36%;
+  
+  --input: 42 16% 87%;
+  --ring: 213 49% 33%;
+  
+  --shadow-card-var: 0 1px 2px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow-elevated-var: 0 8px 32px rgba(0,0,0,0.08);
+}
+
+.dark {
+  /* DARK MODE */
+  --background: 45 12% 7%;
+  --background-secondary: 45 8% 9%;
+  --card: 48 17% 11%;
+  
+  --foreground: 42 27% 92%;
+  --foreground-secondary: 42 5% 52%;
+  --foreground-tertiary: 45 5% 32%;
+  
+  --primary: 42 27% 92%;
+  --primary-foreground: 45 12% 7%;
+  
+  --border: 45 9% 16%;
+  --divider: 45 9% 16%;
+  
+  --accent-blue: 213 37% 46%;
+  --accent-teal: 161 41% 39%;
+  --accent-amber: 38 50% 50%;
+  --accent-terracotta: 8 50% 50%;
+  --accent-purple: 265 25% 50%;
+  
+  --input: 45 9% 16%;
+  --ring: 213 37% 46%;
+  
+  --shadow-card-var: none;
+  --shadow-elevated-var: none;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  
+  .uppercase {
+    letter-spacing: 0.06em;
+  }
+  
+  .card-shadow {
+    box-shadow: var(--shadow-card-var);
+  }
+  
+  .elevated-shadow {
+    box-shadow: var(--shadow-elevated-var);
+  }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
