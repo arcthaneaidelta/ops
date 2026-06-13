@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { TopNav } from "@/components/TopNav";
 import { FlowDiagram } from "@/components/FlowDiagram";
+import { HeroCanvas } from "@/components/HeroCanvas";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { milestones } from "@/data";
 import { 
@@ -61,14 +62,8 @@ export default function LandingPage() {
       
       {/* Hero Section */}
       <section className="relative min-h-[100dvh] flex items-center bg-[#13120F] text-[#F0EDE6] overflow-hidden pt-20">
-        {/* Subtle grid background */}
-        <div 
-          className="absolute inset-0 z-0 opacity-4 pointer-events-none"
-          style={{
-            backgroundImage: `linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)`,
-            backgroundSize: `40px 40px`
-          }}
-        />
+        {/* Live animated architecture canvas */}
+        <HeroCanvas />
         
         <div className="max-w-[1280px] w-full mx-auto px-[18px] md:px-[56px] relative z-10">
           <div className="max-w-4xl">
